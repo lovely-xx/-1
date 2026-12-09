@@ -1,0 +1,6 @@
+{
+  "name": "Mizan Workspace",
+  "description": "Minimalist task manager, SM-2 study curriculum and subject calendar, focus timer, life & media log, and prayer-anchored mood & habit journal with cross-device Firebase sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

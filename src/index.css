@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="purple-black"] {
+  --bg-canvas: #09090d;
+  --bg-surface: #111118;
+  --bg-subtle: #191824;
+  --bg-tint: #2a2440;
+  --ink-primary: #ffffff;
+  --ink-secondary: #cbc6dc;
+  --ink-muted: #8f89a6;
+  --accent: #d8b4fe;
+  --accent-light: #efe3ff;
+  --accent-deep: #9f67e8;
+  --accent-bright: #e879f9;
+  --accent-soft: #2e2447;
+  --ink-on-accent: #09090d;
+  --border-hairline: #262335;
+  --border-strong: #c084fc;
+  --ring-track: #262335;
+  --pink-bg: #3b192b;
+  --pink-border: #f472b6;
+  --pink-text: #fbcfe8;
+}
+
+[data-theme="blue-black"] {
+  --bg-canvas: #080a0e;
+  --bg-surface: #10131a;
+  --bg-subtle: #161b26;
+  --bg-tint: #1e2c42;
+  --ink-primary: #ffffff;
+  --ink-secondary: #c4d1e3;
+  --ink-muted: #8496af;
+  --accent: #a5d8ff;
+  --accent-light: #e0f2fe;
+  --accent-deep: #4f8ef7;
+  --accent-bright: #38bdf8;
+  --accent-soft: #1b2c44;
+  --ink-on-accent: #080a0e;
+  --border-hairline: #212938;
+  --border-strong: #93c5fd;
+  --ring-track: #212938;
+  --pink-bg: #3b192b;
+  --pink-border: #f472b6;
+  --pink-text: #fbcfe8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flipTopDown {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipBottomReveal {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes steamFloat {
+  0% {
+    transform: translateY(4px) scaleX(0.95);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-10px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes rainStreak {
+  0% {
+    transform: translate(0, -6px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-5px, 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes orbBreathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes sandDrop {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+.flip-stage {
+  perspective: 900px;
+}
+
+.flip-top-anim {
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  animation: flipTopDown 240ms cubic-bezier(0.4, 0, 0.9, 0.5) forwards;
+}
+
+.flip-bottom-anim {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transform: rotateX(90deg);
+  animation: flipBottomReveal 260ms cubic-bezier(0.1, 0.6, 0.3, 1) 230ms forwards;
+}
+
+.orbit-ring-spin {
+  transform-origin: center center;
+  animation: orbitSpin 3.8s linear infinite;
+}
+
+.orbit-ring-reverse {
+  transform-origin: center center;
+  animation: orbitSpinReverse 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

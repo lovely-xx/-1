@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace preferences, custom mood emotions, top-right pinned goal and focus task, and accountability partner settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "themePreference": { "type": "string", "enum": ["blue-black", "purple-black"] },
+        "pinnedGoalId": { "type": "string", "maxLength": 128 },
+        "pinnedGoalTitle": { "type": "string", "maxLength": 200 },
+        "currentFocusTaskId": { "type": "string", "maxLength": 128 },
+        "currentFocusTaskTitle": { "type": "string", "maxLength": 200 },
+        "partnerName": { "type": "string", "maxLength": 100 },
+        "partnerContact": { "type": "string", "maxLength": 150 },
+        "prayerStreakGoal": { "type": "integer" },
+        "pomodoroFocusMinutes": { "type": "integer" },
+        "pomodoroBreakMinutes": { "type": "integer" },
+        "timerVisualMode": { "type": "string", "enum": ["flip", "pixel"] },
+        "timerClockStyle": { "type": "string", "enum": ["flip", "digital"] },
+        "timerCompanionStyle": { "type": "string", "enum": ["hourglass", "desk", "orb", "minimal"] },
+        "focusGifUrl": { "type": "string", "maxLength": 1000 },
+        "focusGifDim": { "type": "integer" },
+        "timerSoundEnabled": { "type": "boolean" },
+        "timerAmbientType": { "type": "string", "enum": ["off", "rain", "brown", "pink"] },
+        "currentFocusSubtopicId": { "type": "string", "maxLength": 128 },
+        "customEmotions": { "type": "array", "description": "User-created emotion labels saved for mood journaling." },
+        "lastQuranDate": { "type": "string", "maxLength": 10 },
+        "ramadanMode": { "type": "boolean" },
+        "prayerSchedule": { "type": "object", "description": "Daily prayer start and ending times." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "displayName", "themePreference", "pinnedGoalId", "pinnedGoalTitle",
+        "currentFocusTaskId", "currentFocusTaskTitle", "partnerName", "partnerContact",
+        "prayerStreakGoal", "pomodoroFocusMinutes", "pomodoroBreakMinutes", "timerVisualMode",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "TaskFolder": {
+      "title": "TaskFolder",
+      "description": "IRL Space with curated icon for organizing real-life tasks and recurring routines.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "iconName", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Task item with estimated time and subtasks for completion ring tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "folderId": { "type": "string", "maxLength": 128 },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "estimatedMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "subtasks": { "type": "array" },
+        "linkedSubjectId": { "type": "string", "maxLength": 128 },
+        "linkedChapterId": { "type": "string", "maxLength": 128 },
+        "linkedSubtopicId": { "type": "string", "maxLength": 128 },
+        "taskDomain": { "type": "string", "enum": ["irl", "study"] },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "monthly"] },
+        "irlPreset": { "type": "string", "enum": ["", "errand", "chore", "call", "health"] },
+        "lastCompletedDate": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "notes", "folderId", "dueDate", "estimatedMinutes", "completed", "subtasks", "createdAt", "updatedAt"]
+    },
+    "StudySubject": {
+      "title": "StudySubject",
+      "description": "Academic or personal curriculum subject.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 24 },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "code", "iconName", "createdAt", "updatedAt"]
+    },
+    "StudyChapter": {
+      "title": "StudyChapter",
+      "description": "Chapter belonging to a study subject with dedicated chapter number, name, and optional 1-10 priority.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterNumber": { "type": "string", "maxLength": 16 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sortOrder": { "type": "number" },
+        "priority": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "title", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "StudySubtopic": {
+      "title": "StudySubtopic",
+      "description": "Subtopic with SM-2 spaced repetition state, optional 1-5 priority, and optional difficulty override.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "repetitions": { "type": "integer" },
+        "nextReviewDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "lastReviewedAt": { "type": "string", "maxLength": 40 },
+        "lastRating": { "type": "string", "maxLength": 16 },
+        "priority": { "type": "integer" },
+        "difficultyOverride": { "type": "string", "enum": ["auto", "difficult", "easy"] },
+        "reviewHistory": { "type": "array", "description": "Chronological records of past SM-2 reviews." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "chapterId", "title", "notes", "easeFactor", "intervalDays", "repetitions", "nextReviewDate", "lastReviewedAt", "lastRating", "createdAt", "updatedAt"]
+    },
+    "StudyDeadline": {
+      "title": "StudyDeadline",
+      "description": "Future exam or assignment submission date linked to a study subject and optional specific chapters.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["exam", "assignment"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterIds": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "dueDate", "subjectId", "chapterIds", "notes", "createdAt", "updatedAt"]
+    },
+    "DailyStudyLog": {
+      "title": "DailyStudyLog",
+      "description": "Per-day aggregated study subject counts and focus timer sessions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "subjectIds": { "type": "array" },
+        "reviewCount": { "type": "integer" },
+        "focusMinutes": { "type": "integer" },
+        "focusSessions": { "type": "array", "description": "Session entries with mode, minutes, label, loggedAt, optional subjectId and subtopicId." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "subjectIds", "reviewCount", "focusMinutes", "focusSessions", "updatedAt"]
+    },
+    "DutyLog": {
+      "title": "DutyLog",
+      "description": "Daily worship log covering Fard/Sunnah/Nafl prayers, period exemption, Quran reading time, and Ramadan fasting.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "prayers": { "type": "object" },
+        "isPeriodDay": { "type": "boolean" },
+        "quranRead": { "type": "boolean" },
+        "quranMinutes": { "type": "integer" },
+        "fasted": { "type": "boolean" },
+        "fastNote": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "prayers", "isPeriodDay", "quranRead", "quranMinutes", "fasted", "fastNote", "updatedAt"]
+    },
+    "FuturePlan": {
+      "title": "FuturePlan",
+      "description": "Flexible goal or life plan with customizable duration and per-milestone journey plans.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "horizon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "targetDate": { "type": "string", "maxLength": 10 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "milestones": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "achieved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "horizon", "category", "targetDate", "description", "milestones", "status", "createdAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Book, movie, or series/anime log with cover artwork, length metadata, fandom grouping, optional rating, tags, review, and bulleted lessons learned.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["book", "movie", "series"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "creator": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["queue", "in_progress", "completed"] },
+        "rating": { "type": "integer" },
+        "tags": { "type": "array" },
+        "review": { "type": "string", "maxLength": 4000 },
+        "lessonsLearned": { "type": "string", "maxLength": 2000 },
+        "completedDate": { "type": "string", "maxLength": 10 },
+        "pageCount": { "type": "integer" },
+        "currentChapter": { "type": "integer" },
+        "totalChapters": { "type": "integer" },
+        "runtimeMinutes": { "type": "integer" },
+        "watchedMinutes": { "type": "integer" },
+        "seasonsCount": { "type": "integer" },
+        "currentSeason": { "type": "integer" },
+        "episodesCount": { "type": "integer" },
+        "currentEpisode": { "type": "integer" },
+        "progressUnit": { "type": "string", "enum": ["chapters", "episodes", "seasons", "minutes"] },
+        "releaseYear": { "type": "string", "maxLength": 16 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "coverKind": { "type": "string", "enum": ["", "cover", "poster", "logo"] },
+        "isPartOfSeries": { "type": "boolean" },
+        "fandomName": { "type": "string", "maxLength": 160 },
+        "seriesOrderLabel": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "title", "creator", "status", "rating", "tags", "review", "lessonsLearned", "completedDate", "createdAt", "updatedAt"]
+    },
+    "FandomHub": {
+      "title": "FandomHub",
+      "description": "Trilogy, greater series, or cross-media fandom universe storing web-searched past releases, upcoming releases, and extra content.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["trilogy", "series", "fandom"] },
+        "summary": { "type": "string", "maxLength": 3000 },
+        "pastReleases": { "type": "array" },
+        "upcomingReleases": { "type": "array" },
+        "extraContent": { "type": "array" },
+        "sources": { "type": "array" },
+        "lastResearchedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "kind", "summary", "pastReleases", "upcomingReleases", "extraContent", "sources", "lastResearchedAt", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily custom emotion check-ins, emoji icon, gratitude note, optional Spotify mood link, and daily goal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "moodScore": { "type": "integer" },
+        "moodLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "moodEmoji": { "type": "string", "maxLength": 16 },
+        "reflection": { "type": "string", "maxLength": 6000 },
+        "gratitude": { "type": "string", "maxLength": 1000 },
+        "spotifyUrl": { "type": "string", "maxLength": 1000 },
+        "dailyGoal": { "type": "string", "maxLength": 120 },
+        "checkIns": { "type": "array", "description": "Timestamped mood check-ins logged on this date." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "moodScore", "moodLabel", "reflection", "gratitude", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "Daily prayer or secondary habit with streak tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["prayer", "secondary"] },
+        "targetStreak": { "type": "integer" },
+        "completedDates": { "type": "array" },
+        "lastCompletedDate": { "type": "string", "maxLength": 10 },
+        "streakCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "key", "name", "category", "targetStreak", "completedDates", "lastCompletedDate", "streakCount", "createdAt", "updatedAt"]
+    },
+    "LapseLog": {
+      "title": "LapseLog",
+      "description": "Accountability check-in when a habit is missed for more than 5 days.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "habitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "habitName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "missedDays": { "type": "integer" },
+        "hasPlan": { "type": "boolean" },
+        "excuse": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "recoveryPlan": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "partnerNotified": { "type": "boolean" },
+        "reportId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "habitId", "habitName", "missedDays", "hasPlan", "excuse", "recoveryPlan", "partnerNotified", "reportId", "createdAt"]
+    },
+    "AccountabilityReport": {
+      "title": "AccountabilityReport",
+      "description": "Immutable shareable snapshot for an accountability partner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "habitName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "missedDays": { "type": "integer" },
+        "excuse": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "recoveryPlan": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "senderLabel", "habitName", "missedDays", "excuse", "recoveryPlan", "createdAt"]
+    },
+    "DutyGoal": {
+      "title": "DutyGoal",
+      "description": "Daily, weekly, or monthly habit target count tracker in the Duties tab.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "period": { "type": "string", "enum": ["today", "week", "month"] },
+        "targetCount": { "type": "integer" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "progressByBucket": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "period", "targetCount", "unit", "progressByBucket", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User settings and preferences." },
+    "/users/{userId}/taskFolders/{folderId}": { "schema": { "$ref": "#/entities/TaskFolder" }, "description": "Custom task folders." },
+    "/users/{userId}/tasks/{taskId}": { "schema": { "$ref": "#/entities/TaskItem" }, "description": "User tasks." },
+    "/users/{userId}/subjects/{subjectId}": { "schema": { "$ref": "#/entities/StudySubject" }, "description": "Study subjects." },
+    "/users/{userId}/chapters/{chapterId}": { "schema": { "$ref": "#/entities/StudyChapter" }, "description": "Study chapters." },
+    "/users/{userId}/subtopics/{subtopicId}": { "schema": { "$ref": "#/entities/StudySubtopic" }, "description": "SM-2 subtopics." },
+    "/users/{userId}/studyDeadlines/{deadlineId}": { "schema": { "$ref": "#/entities/StudyDeadline" }, "description": "Future exam dates and assignment submission deadlines." },
+    "/users/{userId}/studyLogs/{logDate}": { "schema": { "$ref": "#/entities/DailyStudyLog" }, "description": "Daily study & focus logs." },
+    "/users/{userId}/dutyLogs/{logDate}": { "schema": { "$ref": "#/entities/DutyLog" }, "description": "Daily prayer, Quran, period, and fasting logs." },
+    "/users/{userId}/dutyGoals/{goalId}": { "schema": { "$ref": "#/entities/DutyGoal" }, "description": "Daily, weekly, and monthly habit target goals." },
+    "/users/{userId}/futurePlans/{planId}": { "schema": { "$ref": "#/entities/FuturePlan" }, "description": "Flexible life plans." },
+    "/users/{userId}/mediaItems/{mediaId}": { "schema": { "$ref": "#/entities/MediaItem" }, "description": "Books, movies, and series/anime." },
+    "/users/{userId}/fandoms/{fandomId}": { "schema": { "$ref": "#/entities/FandomHub" }, "description": "Trilogies, greater series, and cross-media fandom universes." },
+    "/users/{userId}/journalEntries/{entryDate}": { "schema": { "$ref": "#/entities/JournalEntry" }, "description": "Daily mood emoji, emotion, and gratitude note." },
+    "/users/{userId}/habits/{habitId}": { "schema": { "$ref": "#/entities/HabitItem" }, "description": "Prayer & secondary habit streaks." },
+    "/users/{userId}/lapseLogs/{lapseId}": { "schema": { "$ref": "#/entities/LapseLog" }, "description": "Habit lapse check-ins." },
+    "/accountabilityReports/{reportId}": { "schema": { "$ref": "#/entities/AccountabilityReport" }, "description": "Shareable accountability report snapshots." }
+  }
+}
